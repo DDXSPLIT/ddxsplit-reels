@@ -7,21 +7,21 @@
   "start_pose": {"P": "P_confused", "D": "D_neutral"},
   "end_card": 1.8,
   "beats": [
-    {"who": "P", "text": "HIC!", "poses": {"P": "P_pain"}, "fx": "freeze", "flash": true, "hold": 0.5},
-    {"who": "P", "text": "HIC!! ...HIC!!", "poses": {"P": "P_confused"}, "fx": "freeze", "hold": 0.5},
+    {"who": "P", "text": "hic!", "poses": {"P": "P_pain"}, "fx": "freeze", "flash": true, "hold": 0.5},
+    {"who": "P", "text": "hic! ...hic!!", "poses": {"P": "P_confused"}, "fx": "freeze", "hold": 0.5},
     {"who": "D", "text": "How long has this been going on?", "enter": ["D"], "poses": {"D": "D_talk"}, "fx": "enter"},
-    {"who": "P", "text": "Since lunch. HIC!", "poses": {"P": "P_pain", "D": "D_neutral"}},
+    {"who": "P", "text": "Since lunch. hic!", "poses": {"P": "P_pain", "D": "D_neutral"}},
     {"who": "D", "text": "Let me guess... you ate fast?", "poses": {"D": "D_talk", "P": "P_confused"}},
-    {"who": "P", "text": "...and chugged a soda. HIC!", "poses": {"P": "P_pain"}},
+    {"who": "P", "text": "...and chugged a soda. hic!", "poses": {"P": "P_pain"}},
     {"who": "D", "text": "*sigh*", "poses": {"D": "D_facepalm"}, "fx": "facepalm", "hold": 0.6},
     {"scene": "diag", "who": "D", "text": "Under your lungs is a muscle: the diaphragm.", "poses": {"D": "D_talk"}, "flash": true},
     {"scene": "diag", "who": "D", "text": "A full stomach can irritate it, and it twitches.", "poses": {"D": "D_talk"}},
-    {"scene": "diag", "who": "D", "text": "You suck in air... your vocal cords slam shut... HIC!", "poses": {"D": "D_talk"}},
+    {"scene": "diag", "who": "D", "text": "You suck in air... your vocal cords slam shut... hic!", "poses": {"D": "D_talk"}},
     {"who": "P", "text": "How do I make it STOP?!", "poses": {"P": "P_pain", "D": "D_neutral"}, "flash": true},
     {"who": "D", "text": "Hold your breath a bit, or slowly sip cold water.", "poses": {"D": "D_point"}},
     {"who": "P", "text": "...it STOPPED!!", "poses": {"P": "P_happy", "D": "D_neutral"}, "fx": "win", "hold": 0.8},
     {"who": "D", "text": "Hiccups for more than 2 days? See a doctor.", "poses": {"D": "D_talk"}},
     {"who": "D", "text": "Real name: singultus.", "poses": {"D": "D_talk"}},
-    {"who": "P", "text": "...I'll stick with HIC.", "poses": {"P": "P_confused", "D": "D_facepalm"}}
+    {"who": "P", "text": "...I'll stick with hic.", "poses": {"P": "P_confused", "D": "D_facepalm"}}
   ]
 }
