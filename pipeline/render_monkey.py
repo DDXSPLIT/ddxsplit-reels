@@ -8,7 +8,7 @@ EP = json.load(open(sys.argv[1]))
 OUT = EP.get('out', 'monkey.mp4')
 W, H, FPS, SR = 1080, 1920, 30, 44100
 FONT = 'fonts'
-fB = ImageFont.truetype(f'{FONT}/PixelifySans.ttf', 58)
+fB = ImageFont.truetype(f'{FONT}/PixelifySans.ttf', 66)
 try:
     fB.set_variation_by_name('Bold')
 except Exception:
@@ -28,7 +28,7 @@ for k, box in CELLS.items():
     im = sheet.crop(box)
     bb = im.getchannel('A').point(lambda v: 255 if v > 30 else 0).getbbox()
     im = im.crop(bb)
-    sc = 2.05
+    sc = 2.35
     SPR[k] = im.resize((int(im.width * sc), int(im.height * sc)), Image.NEAREST)
 
 
@@ -55,8 +55,8 @@ for b in EP['beats']:
     beats.append(b)
 END = t + EP.get('end_card', 1.6)
 NF = int(END * FPS)
-HOME = {'P': 300, 'D': 790}  # x centers
-FLOOR = 1560
+HOME = {'P': 290, 'D': 790}  # x centers
+FLOOR = 1600
 
 
 def beat_at(tt):
@@ -93,7 +93,7 @@ def wrap(d, text, font, maxw):
 def bubble(img, d, text, cx, top_y, tail_x, shown, name=None):
     maxw = 820
     lines = wrap(d, text, fB, maxw - 80)
-    lh = 70
+    lh = 78
     bw = max(d.textlength(l, font=fB) for l in lines) + 80
     bh = lh * len(lines) + 56
     x0 = int(min(max(cx - bw / 2, 30), W - 30 - bw)); y0 = int(top_y - bh)
