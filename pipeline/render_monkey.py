@@ -177,7 +177,7 @@ def frame(tt):
         d.rectangle((0, 300, W, 560), fill=(18, 14, 30))
         d.text((W // 2, 390), 'FOLLOW FOR MORE', font=fT, fill=(255, 214, 64), anchor='mm')
         d.text((W // 2, 470), 'MONKEY MEDICINE', font=fT, fill='white', anchor='mm')
-    d.text((W // 2, H - 60), 'DDx Split', font=fN, fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill='black')
+    d.text((W // 2, H - 60), EP.get('brand', 'Monkey Medicine'), font=fN, fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill='black')
     # white flash on scene change
     for x in beats:
         if x.get('flash') and 0 <= tt - x['t0'] < 0.1:
