@@ -1,0 +1,1 @@
+SECTIONS = [('01', 'Name this sound. Comment A, B, C, or D.'), ('02', 'Hint: it pops, mostly when breathing in, in a patient with fever and cough.'), ('03', "It's crackles. Fluid in the air sacs, here from pneumonia. Coarse crackles mean fluid, fine velcro crackles mean scarring. Treat the pneumonia with antibiotics."), ('04', 'Did you get it? Follow for sound number four.')]

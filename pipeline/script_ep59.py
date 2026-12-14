@@ -1,0 +1,1 @@
+SECTIONS = [('01', 'Harmless, or dangerous? Comment A, B, C, or D.'), ('02', 'Hint: a healthy four year old, and it gets softer when standing.'), ('03', "It's a Still's murmur. Musical, vibrating, and completely harmless. No echo needed, just reassurance."), ('04', 'Did you get it? Follow for more sounds.')]

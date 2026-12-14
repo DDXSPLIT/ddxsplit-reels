@@ -1,0 +1,1 @@
+SECTIONS = [('01', 'Name this sound. Comment A, B, C, or D.'), ('02', "Hint: it's a whistle, loudest when breathing out."), ('03', "It's a wheeze. Narrowed small airways. Think asthma, COPD, or anaphylaxis. Treat an attack with albuterol and steroids."), ('04', 'Did you get it? Follow for sound number five.')]

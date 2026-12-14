@@ -1,0 +1,1 @@
+SECTIONS = [('01', 'Name this sound. Comment A, B, C, or D.'), ('02', "Hint: it's a child, and every coughing fit ends with a gasp."), ('03', "It's whooping cough. Pertussis. Violent coughing fits, then a whoop as air rushes back in. Treat with azithromycin, and vaccinate."), ('04', 'Did you get it? Follow for sound number two.')]

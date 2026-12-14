@@ -1,0 +1,1 @@
+SECTIONS = [('01', 'Name this sound. Comment A, B, C, or D.'), ('02', 'Hint: try to tap your foot to the rhythm.'), ('03', "It's atrial fibrillation. Irregularly irregular, no two beats alike. Control the rate, anticoagulate based on stroke risk, and shock it if unstable."), ('04', 'Did you get it? Follow for sound number six.')]

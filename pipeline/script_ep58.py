@@ -1,0 +1,1 @@
+SECTIONS = [('01', 'Name this sound. Comment A, B, C, or D.'), ('02', 'Hint: an older patient who faints when climbing stairs.'), ('03', "It's aortic stenosis. A harsh crescendo-decrescendo murmur that spreads to the neck. Severe or symptomatic means valve replacement."), ('04', 'Did you get it? Follow for sound number seven.')]

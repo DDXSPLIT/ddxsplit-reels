@@ -1,0 +1,1 @@
+SECTIONS = [('01', 'Name this sound. Comment A, B, C, or D.'), ('02', "Hint: it's a toddler, and you can hear it without a stethoscope."), ('03', "It's stridor. A narrowed upper airway, here from croup. Think croup, epiglottitis, or a swallowed object. Secure the airway first, and give dexamethasone for croup."), ('04', 'Did you get it? Follow for sound number three.')]
