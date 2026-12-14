@@ -1,0 +1,25 @@
+{
+  "number": 1,
+  "out": "monkey_ep1.mp4",
+  "hook": ["WHY DOES", "BRAIN FREEZE", "HURT?"],
+  "hook_secs": 3.2,
+  "start_on": {"P": 0, "D": null},
+  "start_pose": {"P": "P_icecream", "D": "D_neutral"},
+  "end_card": 1.8,
+  "beats": [
+    {"who": "P", "text": "NOM NOM NOM", "hold": 0.6},
+    {"who": "P", "text": "AAAH! MY BRAIN!!", "poses": {"P": "P_pain"}, "fx": "freeze", "flash": true, "hold": 0.9},
+    {"who": "D", "text": "Let me guess... ice cream?", "enter": ["D"], "poses": {"D": "D_talk", "P": "P_confused"}, "fx": "enter"},
+    {"who": "P", "text": "...three scoops.", "poses": {"D": "D_neutral"}},
+    {"who": "D", "text": "*sigh*", "poses": {"D": "D_facepalm"}, "fx": "facepalm", "hold": 0.6},
+    {"scene": "diag", "who": "D", "text": "Cold hits the roof of your mouth.", "poses": {"D": "D_talk"}, "flash": true},
+    {"scene": "diag", "who": "D", "text": "Blood vessels there squeeze... then swell fast.", "poses": {"D": "D_talk"}},
+    {"scene": "diag", "who": "D", "text": "A nerve sends that pain to your forehead.", "poses": {"D": "D_talk"}},
+    {"who": "P", "text": "So my brain is fine?", "poses": {"P": "P_confused", "D": "D_neutral"}, "flash": true},
+    {"who": "D", "text": "Your brain is fine. Your speed is not.", "poses": {"D": "D_talk"}},
+    {"who": "D", "text": "Fix: press your tongue to the roof of your mouth.", "poses": {"D": "D_point"}},
+    {"who": "P", "text": "IT WORKED!!", "poses": {"P": "P_happy", "D": "D_neutral"}, "fx": "win", "hold": 0.8},
+    {"who": "D", "text": "Real name: sphenopalatine ganglioneuralgia.", "poses": {"D": "D_talk"}},
+    {"who": "P", "text": "...I'll call it brain freeze.", "poses": {"P": "P_confused", "D": "D_facepalm"}}
+  ]
+}
