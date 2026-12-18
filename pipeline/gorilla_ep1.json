@@ -1,0 +1,143 @@
+{
+ "number": 1,
+ "out": "gorilla_gains_ep1.mp4",
+ "series": "GORILLA GAINS",
+ "diag_name": "COACH GORILLA",
+ "brand": "Gorilla Gains",
+ "diag_pose": "G_point",
+ "shake_poses": [
+  "M_swing",
+  "M_pain"
+ ],
+ "grid": {
+  "cols": 4,
+  "rows": 2,
+  "names": [
+   "G_crossed",
+   "G_whistle",
+   "G_point",
+   "G_facepalm",
+   "M_swing",
+   "M_pain",
+   "M_confused",
+   "M_good"
+  ]
+ },
+ "scale": {
+  "G": 2.35,
+  "M": 2.35
+ },
+ "hook": [
+  "STOP DOING",
+  "CURLS",
+  "LIKE THIS!"
+ ],
+ "hook_secs": 2.6,
+ "start_on": {
+  "P": 0,
+  "D": null
+ },
+ "start_pose": {
+  "P": "M_swing",
+  "D": "G_crossed"
+ },
+ "end_card": 1.6,
+ "beats": [
+  {
+   "who": "P",
+   "text": "LIGHT WEIGHT BABY!!",
+   "poses": {
+    "P": "M_swing"
+   },
+   "fx": "clang",
+   "flash": true,
+   "hold": 0.6
+  },
+  {
+   "who": "D",
+   "text": "*TWEEEET!*",
+   "enter": [
+    "D"
+   ],
+   "poses": {
+    "D": "G_whistle"
+   },
+   "fx": "whistle",
+   "hold": 0.5
+  },
+  {
+   "who": "D",
+   "text": "Stop. You're swinging, not curling.",
+   "poses": {
+    "D": "G_point",
+    "P": "M_confused"
+   }
+  },
+  {
+   "who": "P",
+   "text": "...but I'm lifting HEAVIER!",
+   "poses": {
+    "P": "M_confused",
+    "D": "G_crossed"
+   }
+  },
+  {
+   "who": "D",
+   "text": "*sigh*",
+   "poses": {
+    "D": "G_facepalm"
+   },
+   "fx": "facepalm",
+   "hold": 0.5
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Swinging lifts the weight with your back, not your biceps.",
+   "flash": true
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Pin your elbows. Lift, then lower slowly for 2-3 seconds."
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Lighter weight + strict form = more biceps work."
+  },
+  {
+   "who": "P",
+   "text": "Like this?",
+   "poses": {
+    "P": "M_good",
+    "D": "G_crossed"
+   },
+   "flash": true
+  },
+  {
+   "who": "D",
+   "text": "THAT'S a curl.",
+   "poses": {
+    "D": "G_point"
+   },
+   "fx": "win",
+   "hold": 0.7
+  },
+  {
+   "who": "P",
+   "text": "...why does it burn SO much more?",
+   "poses": {
+    "P": "M_confused",
+    "D": "G_crossed"
+   }
+  },
+  {
+   "who": "D",
+   "text": "Because now your biceps are doing the work.",
+   "poses": {
+    "D": "G_point"
+   }
+  }
+ ]
+}

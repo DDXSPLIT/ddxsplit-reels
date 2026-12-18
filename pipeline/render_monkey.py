@@ -25,12 +25,16 @@ CELLS = {  # x0, y0, x1, y1 on the sheet (generous, to keep sparks and bolts)
     'D_neutral': (30, 5, 330, 345), 'D_talk': (350, 5, 680, 345), 'D_point': (690, 5, 1010, 345), 'D_facepalm': (1030, 5, 1300, 345),
     'P_icecream': (30, 380, 330, 740), 'P_pain': (340, 380, 650, 740), 'P_confused': (690, 380, 960, 740), 'P_happy': (1010, 380, 1320, 740),
 }
+if EP.get('grid'):  # auto-split a cols x rows sprite sheet, names in reading order
+    gc, gr, names = EP['grid']['cols'], EP['grid']['rows'], EP['grid']['names']
+    cw_, ch_ = sheet.width // gc, sheet.height // gr
+    CELLS = {nm: ((i % gc) * cw_, (i // gc) * ch_, (i % gc + 1) * cw_, (i // gc + 1) * ch_) for i, nm in enumerate(names)}
 SPR = {}
 for k, box in CELLS.items():
     im = sheet.crop(box)
     bb = im.getchannel('A').point(lambda v: 255 if v > 30 else 0).getbbox()
     im = im.crop(bb)
-    sc = 2.35
+    sc = EP.get('scale', {}).get(k[0], EP.get('sprite_scale', 2.35))
     SPR[k] = im.resize((int(im.width * sc), int(im.height * sc)), Image.NEAREST)
 
 
@@ -132,13 +136,13 @@ def frame(tt):
         img = DGb.crop(((DGb.width - cw) // 2, (DGb.height - ch) // 2 - int(40 * z), (DGb.width - cw) // 2 + cw, (DGb.height - ch) // 2 + ch - int(40 * z))).resize((W, H), Image.BILINEAR).convert('RGBA')
         d = ImageDraw.Draw(img)
         # little doctor in the corner
-        sp = SPR[b.get('poses', {}).get('D', 'D_talk')]
+        sp = SPR[b.get('poses', {}).get('D', EP.get('diag_pose', 'D_talk'))]
         sm = sp.resize((int(sp.width * 0.62), int(sp.height * 0.62)), Image.NEAREST)
         bob = int(5 * math.sin(tt * 9))
         img.alpha_composite(sm, (W - sm.width - 30, H - sm.height - 120 + bob))
         if b.get('text'):
             shown = int((tt - b['t0']) * CPS)
-            bubble(img, d, b['text'], W // 2, H - sm.height - 170, W - sm.width // 2 - 30, shown, name='DR. MONKEY')
+            bubble(img, d, b['text'], W // 2, H - sm.height - 170, W - sm.width // 2 - 30, shown, name=EP.get('diag_name', 'DR. MONKEY'))
     else:
         img = BG.copy()
         d = ImageDraw.Draw(img)
@@ -157,7 +161,7 @@ def frame(tt):
                 sq = 1 + 0.025 * math.sin(tt * 40)
                 sx = sp.resize((int(sp.width * (2 - sq)), int(sp.height * sq)), Image.NEAREST)
             dx = 0
-            if pose == 'P_pain' and tt - b['t0'] < 1.2: dx = int(12 * math.sin(tt * 70))
+            if pose in EP.get('shake_poses', ['P_pain']) and tt - b['t0'] < 1.2: dx = int(12 * math.sin(tt * 70))
             img.alpha_composite(sx, (int(x - sx.width / 2 + dx), FLOOR - sx.height + bob))
         if b.get('who') in ('P', 'D') and b.get('text'):
             who = b['who']; sp = SPR[last_pose(who, tt)]
@@ -165,13 +169,13 @@ def frame(tt):
             shown = int((tt - b['t0']) * CPS)
             bubble(img, d, b['text'], HOME[who], head_top - 40, HOME[who], shown)
         # cold flash on pain
-        if b.get('fx') == 'freeze' and tt - b['t0'] < 0.6:
+        if b.get('fx') in ('freeze', 'whistle') and tt - b['t0'] < 0.6:
             a = int(150 * (1 - (tt - b['t0']) / 0.6))
             img.alpha_composite(Image.new('RGBA', (W, H), (140, 210, 255, a)))
     d = ImageDraw.Draw(img)
     # top banner
     d.rectangle((0, 0, W, 110), fill=(18, 14, 30))
-    d.text((W // 2, 58), 'MONKEY MEDICINE #' + str(EP['number']), font=fS, fill=(255, 214, 64), anchor='mm')
+    d.text((W // 2, 58), EP.get('series', 'MONKEY MEDICINE') + ' #' + str(EP['number']), font=fS, fill=(255, 214, 64), anchor='mm')
     if tt < EP.get('hook_secs', 3.4):
         hk = EP['hook']
         for j, line in enumerate(hk):
@@ -180,7 +184,7 @@ def frame(tt):
     if tt > END - EP.get('end_card', 1.6):
         d.rectangle((0, 290, W, 590), fill=(18, 14, 30))
         d.text((W // 2, 385), 'FOLLOW FOR MORE', font=fE, fill=(255, 214, 64), anchor='mm')
-        d.text((W // 2, 495), 'MONKEY MEDICINE', font=fE, fill='white', anchor='mm')
+        d.text((W // 2, 495), EP.get('series', 'MONKEY MEDICINE'), font=fE, fill='white', anchor='mm')
     d.text((W // 2, H - 62), EP.get('brand', 'Monkey Medicine'), font=fN, fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill='black')
     # white flash on scene change
     for x in beats:
@@ -229,6 +233,12 @@ for b in beats:
         put((rng.standard_normal(len(tt)) * np.sin(np.pi * tt / 0.3) * 0.05).astype(np.float32), b['t0'])
     if fx == 'win':
         for k, f in enumerate((523, 659, 784, 1047)): put(sq(f, 0.12, 0.12, decay=10), b['t0'] + k * 0.07)
+    if fx == 'whistle':
+        tt = np.arange(int(0.55 * SR)) / SR
+        f = 2900 + 260 * np.sign(np.sin(2 * np.pi * 28 * tt))
+        put((np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.minimum(1, tt * 40) * np.exp(-tt * 2.5) * 0.10).astype(np.float32), b['t0'])
+    if fx == 'clang':
+        put(sq(150, 0.25, 0.22, decay=12, duty=0.3) + sq(151.7, 0.25, 0.12, decay=12, duty=0.5), b['t0'])
     if fx == 'facepalm':
         put(sq(110, 0.18, 0.18, decay=18), b['t0'])
     if b.get('flash'):
