@@ -61,7 +61,7 @@ for b in EP['beats']:
     beats.append(b)
 END = t + EP.get('end_card', 1.6)
 NF = int(END * FPS)
-HOME = {'P': 290, 'D': 790}  # x centers
+HOME = EP.get('home', {'P': 290, 'D': 790})  # x centers
 FLOOR = 1600
 
 
