@@ -1,0 +1,115 @@
+{
+ "number": 4,
+ "out": "monkey_medicine_ep4.mp4",
+ "hook": [
+  "WHY DO WE",
+  "GET",
+  "GOOSEBUMPS?"
+ ],
+ "hook_secs": 2.6,
+ "start_on": {
+  "P": 0,
+  "D": null
+ },
+ "start_pose": {
+  "P": "P_pain",
+  "D": "D_neutral"
+ },
+ "end_card": 1.6,
+ "beats": [
+  {
+   "who": "P",
+   "text": "BRRR!! WHAT ARE THESE BUMPS?!",
+   "poses": {
+    "P": "P_pain"
+   },
+   "fx": "freeze",
+   "flash": true,
+   "hold": 0.6
+  },
+  {
+   "who": "D",
+   "text": "Goosebumps. You're cold.",
+   "enter": [
+    "D"
+   ],
+   "poses": {
+    "D": "D_talk",
+    "P": "P_confused"
+   },
+   "fx": "enter"
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "A tiny muscle at each hair pulls it straight up.",
+   "poses": {
+    "D": "D_talk"
+   },
+   "flash": true
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Furry animals puff up to trap warm air...",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "...and to look BIGGER to scare enemies.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "But I barely have any fur!",
+   "poses": {
+    "P": "P_confused",
+    "D": "D_neutral"
+   },
+   "flash": true
+  },
+  {
+   "who": "D",
+   "text": "Exactly. Your body still runs the old program.",
+   "poses": {
+    "D": "D_point"
+   }
+  },
+  {
+   "who": "P",
+   "text": "Then why do I get them from music?!",
+   "poses": {
+    "P": "P_confused",
+    "D": "D_neutral"
+   }
+  },
+  {
+   "who": "D",
+   "text": "Strong emotions fire the same nerves.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "D",
+   "text": "Real name: piloerection.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "...I'll stick with goosebumps.",
+   "poses": {
+    "P": "P_happy",
+    "D": "D_facepalm"
+   },
+   "fx": "facepalm"
+  }
+ ]
+}

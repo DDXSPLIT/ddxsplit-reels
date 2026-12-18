@@ -1,0 +1,124 @@
+{
+ "number": 7,
+ "out": "monkey_medicine_ep7.mp4",
+ "hook": [
+  "WHY DOES",
+  "HUNGER MAKE",
+  "YOU ANGRY?"
+ ],
+ "hook_secs": 2.6,
+ "start_on": {
+  "P": 0,
+  "D": null
+ },
+ "start_pose": {
+  "P": "P_pain",
+  "D": "D_neutral"
+ },
+ "end_card": 1.6,
+ "beats": [
+  {
+   "who": "P",
+   "text": "WHERE. IS. MY. BANANA!!",
+   "poses": {
+    "P": "P_pain"
+   },
+   "flash": true,
+   "hold": 0.6
+  },
+  {
+   "who": "D",
+   "text": "Someone's hangry.",
+   "enter": [
+    "D"
+   ],
+   "poses": {
+    "D": "D_talk"
+   },
+   "fx": "enter"
+  },
+  {
+   "who": "P",
+   "text": "I'M NOT HANGRY!!",
+   "poses": {
+    "P": "P_pain",
+    "D": "D_neutral"
+   }
+  },
+  {
+   "who": "D",
+   "text": "When did you last eat?",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "...breakfast.",
+   "poses": {
+    "P": "P_confused",
+    "D": "D_facepalm"
+   },
+   "fx": "facepalm"
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "When your blood sugar drops, your brain runs low on fuel.",
+   "poses": {
+    "D": "D_talk"
+   },
+   "flash": true
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Your body pumps out stress hormones like adrenaline.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Low fuel + stress = short temper.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "D",
+   "text": "Eat something. Now.",
+   "poses": {
+    "D": "D_point",
+    "P": "P_confused"
+   },
+   "flash": true
+  },
+  {
+   "who": "P",
+   "text": "...sorry I yelled.",
+   "poses": {
+    "P": "P_happy",
+    "D": "D_neutral"
+   },
+   "fx": "win",
+   "hold": 0.7
+  },
+  {
+   "who": "D",
+   "text": "Diabetic and shaky, sweaty or confused? Check your sugar fast.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "...can I have another banana?",
+   "poses": {
+    "P": "P_happy",
+    "D": "D_facepalm"
+   }
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "number": 5,
+ "out": "monkey_medicine_ep5.mp4",
+ "hook": [
+  "WHY DOES",
+  "YOUR FOOT",
+  "FALL ASLEEP?"
+ ],
+ "hook_secs": 2.6,
+ "start_on": {
+  "P": 0,
+  "D": null
+ },
+ "start_pose": {
+  "P": "P_pain",
+  "D": "D_neutral"
+ },
+ "end_card": 1.6,
+ "beats": [
+  {
+   "who": "P",
+   "text": "AAAH!! MY FOOT IS BUZZING!!",
+   "poses": {
+    "P": "P_pain"
+   },
+   "fx": "freeze",
+   "flash": true,
+   "hold": 0.6
+  },
+  {
+   "who": "D",
+   "text": "Let me guess... you sat on it?",
+   "enter": [
+    "D"
+   ],
+   "poses": {
+    "D": "D_talk",
+    "P": "P_confused"
+   },
+   "fx": "enter"
+  },
+  {
+   "who": "P",
+   "text": "...for one whole movie.",
+   "poses": {
+    "D": "D_neutral"
+   }
+  },
+  {
+   "who": "D",
+   "text": "*sigh*",
+   "poses": {
+    "D": "D_facepalm"
+   },
+   "fx": "facepalm",
+   "hold": 0.5
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Sitting on it squeezes a nerve and its blood supply.",
+   "poses": {
+    "D": "D_talk"
+   },
+   "flash": true
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "The nerve misfires: numb first, then pins and needles.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "Is my foot DYING?!",
+   "poses": {
+    "P": "P_pain",
+    "D": "D_neutral"
+   },
+   "flash": true
+  },
+  {
+   "who": "D",
+   "text": "No. Move it and it wakes up in a few minutes.",
+   "poses": {
+    "D": "D_point"
+   }
+  },
+  {
+   "who": "P",
+   "text": "IT'S BACK!!",
+   "poses": {
+    "P": "P_happy",
+    "D": "D_neutral"
+   },
+   "fx": "win",
+   "hold": 0.7
+  },
+  {
+   "who": "D",
+   "text": "Numbness that keeps coming back for no reason? See a doctor.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "...no more movie marathons.",
+   "poses": {
+    "P": "P_confused",
+    "D": "D_facepalm"
+   }
+  }
+ ]
+}

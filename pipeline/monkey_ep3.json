@@ -1,0 +1,106 @@
+{
+ "number": 3,
+ "out": "monkey_medicine_ep3.mp4",
+ "hook": [
+  "WHY ARE",
+  "YAWNS",
+  "CONTAGIOUS?"
+ ],
+ "hook_secs": 2.6,
+ "start_on": {
+  "P": 0,
+  "D": null
+ },
+ "start_pose": {
+  "P": "P_pain",
+  "D": "D_neutral"
+ },
+ "end_card": 1.6,
+ "beats": [
+  {
+   "who": "P",
+   "text": "*YAAAAAWN*",
+   "poses": {
+    "P": "P_confused"
+   },
+   "flash": true,
+   "hold": 0.6
+  },
+  {
+   "who": "D",
+   "text": "...*yaaawn* ...hey!",
+   "enter": [
+    "D"
+   ],
+   "poses": {
+    "D": "D_facepalm"
+   },
+   "fx": "enter"
+  },
+  {
+   "who": "P",
+   "text": "HA! You caught it!",
+   "poses": {
+    "P": "P_happy",
+    "D": "D_neutral"
+   }
+  },
+  {
+   "who": "D",
+   "text": "Yawns spread. Seeing one makes your brain copy it.",
+   "poses": {
+    "D": "D_talk",
+    "P": "P_confused"
+   }
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "One big theory: a yawn pulls in a gulp of cool air...",
+   "poses": {
+    "D": "D_talk"
+   },
+   "flash": true
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "...and the jaw stretch pumps blood that helps cool your brain.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "So yawning means I'm tired?",
+   "poses": {
+    "P": "P_confused",
+    "D": "D_neutral"
+   },
+   "flash": true
+  },
+  {
+   "who": "D",
+   "text": "Tired, bored or warm. Scientists still argue about it.",
+   "poses": {
+    "D": "D_point"
+   }
+  },
+  {
+   "who": "D",
+   "text": "Real name: oscitation.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "...*yaaawn*",
+   "poses": {
+    "P": "P_confused",
+    "D": "D_facepalm"
+   },
+   "fx": "facepalm"
+  }
+ ]
+}

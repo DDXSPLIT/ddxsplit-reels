@@ -8,14 +8,16 @@ EP = json.load(open(sys.argv[1]))
 OUT = EP.get('out', 'monkey.mp4')
 W, H, FPS, SR = 1080, 1920, 30, 44100
 FONT = 'fonts'
-fB = ImageFont.truetype(f'{FONT}/PixelifySans.ttf', 66)
+# Readable fonts: Nunito Black for speech, Lilita One for titles (both OFL)
+fB = ImageFont.truetype(f'{FONT}/Nunito.ttf', 62)
 try:
-    fB.set_variation_by_name('Bold')
+    fB.set_variation_by_name('Black')
 except Exception:
     pass
-fT = ImageFont.truetype(f'{FONT}/PressStart2P-Regular.ttf', 44)
-fS = ImageFont.truetype(f'{FONT}/PressStart2P-Regular.ttf', 26)
-fN = ImageFont.truetype(f'{FONT}/PressStart2P-Regular.ttf', 22)
+fT = ImageFont.truetype(f'{FONT}/LilitaOne-Regular.ttf', 118)
+fS = ImageFont.truetype(f'{FONT}/LilitaOne-Regular.ttf', 50)
+fN = ImageFont.truetype(f'{FONT}/LilitaOne-Regular.ttf', 40)
+fE = ImageFont.truetype(f'{FONT}/LilitaOne-Regular.ttf', 92)
 
 # ---------- sprites ----------
 sheet = Image.open('sheet.png').convert('RGBA')
@@ -43,14 +45,14 @@ DG = Image.open('diag.png').convert('RGB')
 DGb = DG.resize((int(W * 1.12), int(H * 1.12)), Image.LANCZOS)
 
 # ---------- timeline ----------
-CPS = 24.0  # typing speed
+CPS = float(EP.get('cps', 28.0))  # typing speed
 beats, t = [], 0.0
 for b in EP['beats']:
     b = dict(b)
     b['t0'] = t
     typ = len(b.get('text', '')) / CPS
     b['typ'] = typ
-    b['dur'] = b.get('dur', typ + b.get('hold', 0.95))
+    b['dur'] = b.get('dur', typ + b.get('hold', 0.85))
     t += b['dur']
     beats.append(b)
 END = t + EP.get('end_card', 1.6)
@@ -93,7 +95,7 @@ def wrap(d, text, font, maxw):
 def bubble(img, d, text, cx, top_y, tail_x, shown, name=None):
     maxw = 820
     lines = wrap(d, text, fB, maxw - 80)
-    lh = 78
+    lh = 76
     bw = max(d.textlength(l, font=fB) for l in lines) + 80
     bh = lh * len(lines) + 56
     x0 = int(min(max(cx - bw / 2, 30), W - 30 - bw)); y0 = int(top_y - bh)
@@ -107,13 +109,13 @@ def bubble(img, d, text, cx, top_y, tail_x, shown, name=None):
         d.rectangle((tx - w // 2 - 6, y0 + bh - 8 + i * 12, tx + w // 2 + 6, y0 + bh + 4 + i * 12), fill='black')
         d.rectangle((tx - w // 2, y0 + bh - 14 + i * 12, tx + w // 2, y0 + bh - 2 + i * 12), fill='white')
     n = shown
-    y = y0 + 28
+    y = y0 + 22
     for l in lines:
         seg = l[:max(0, n)]; n -= len(l) + 1
         d.text((x0 + 40, y), seg, font=fB, fill=(20, 20, 30))
         y += lh
     if name:
-        d.text((x0 + 22, y0 - 34), name, font=fN, fill='white', stroke_width=5, stroke_fill='black')
+        d.text((x0 + 22, y0 - 48), name, font=fN, fill='white', stroke_width=5, stroke_fill='black')
 
 
 def frame(tt):
@@ -168,16 +170,18 @@ def frame(tt):
             img.alpha_composite(Image.new('RGBA', (W, H), (140, 210, 255, a)))
     d = ImageDraw.Draw(img)
     # top banner
-    d.rectangle((0, 0, W, 120), fill=(18, 14, 30))
-    d.text((W // 2, 62), 'MONKEY MEDICINE #' + str(EP['number']), font=fS, fill=(255, 214, 64), anchor='mm')
+    d.rectangle((0, 0, W, 110), fill=(18, 14, 30))
+    d.text((W // 2, 58), 'MONKEY MEDICINE #' + str(EP['number']), font=fS, fill=(255, 214, 64), anchor='mm')
     if tt < EP.get('hook_secs', 3.4):
-        for j, line in enumerate(EP['hook']):
-            d.text((W // 2, 230 + j * 72), line, font=fT, fill='white', anchor='mm', stroke_width=8, stroke_fill='black')
+        hk = EP['hook']
+        for j, line in enumerate(hk):
+            col = (255, 214, 64) if j == len(hk) - 1 else 'white'
+            d.text((W // 2, 215 + j * 112), line, font=fT, fill=col, anchor='mm', stroke_width=12, stroke_fill='black')
     if tt > END - EP.get('end_card', 1.6):
-        d.rectangle((0, 300, W, 560), fill=(18, 14, 30))
-        d.text((W // 2, 390), 'FOLLOW FOR MORE', font=fT, fill=(255, 214, 64), anchor='mm')
-        d.text((W // 2, 470), 'MONKEY MEDICINE', font=fT, fill='white', anchor='mm')
-    d.text((W // 2, H - 60), EP.get('brand', 'Monkey Medicine'), font=fN, fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill='black')
+        d.rectangle((0, 290, W, 590), fill=(18, 14, 30))
+        d.text((W // 2, 385), 'FOLLOW FOR MORE', font=fE, fill=(255, 214, 64), anchor='mm')
+        d.text((W // 2, 495), 'MONKEY MEDICINE', font=fE, fill='white', anchor='mm')
+    d.text((W // 2, H - 62), EP.get('brand', 'Monkey Medicine'), font=fN, fill=(255, 255, 255), anchor='mm', stroke_width=5, stroke_fill='black')
     # white flash on scene change
     for x in beats:
         if x.get('flash') and 0 <= tt - x['t0'] < 0.1:

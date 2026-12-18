@@ -1,0 +1,116 @@
+{
+ "number": 6,
+ "out": "monkey_medicine_ep6.mp4",
+ "hook": [
+  "WHY DO",
+  "ONIONS MAKE",
+  "YOU CRY?"
+ ],
+ "hook_secs": 2.6,
+ "start_on": {
+  "P": 0,
+  "D": null
+ },
+ "start_pose": {
+  "P": "P_pain",
+  "D": "D_neutral"
+ },
+ "end_card": 1.6,
+ "beats": [
+  {
+   "who": "P",
+   "text": "MY EYES!! WHY AM I CRYING?!",
+   "poses": {
+    "P": "P_pain"
+   },
+   "fx": "freeze",
+   "flash": true,
+   "hold": 0.6
+  },
+  {
+   "who": "D",
+   "text": "Cutting onions?",
+   "enter": [
+    "D"
+   ],
+   "poses": {
+    "D": "D_talk",
+    "P": "P_confused"
+   },
+   "fx": "enter"
+  },
+  {
+   "who": "P",
+   "text": "...for ONE sandwich.",
+   "poses": {
+    "D": "D_neutral"
+   }
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Cutting an onion breaks open its cells.",
+   "poses": {
+    "D": "D_talk"
+   },
+   "flash": true
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "That releases a stinging gas that floats up to your eyes.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "scene": "diag",
+   "who": "D",
+   "text": "Your eyes flood with tears to wash it away.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "How do I make it STOP?!",
+   "poses": {
+    "P": "P_pain",
+    "D": "D_neutral"
+   },
+   "flash": true
+  },
+  {
+   "who": "D",
+   "text": "Chill the onion first and use a sharp knife.",
+   "poses": {
+    "D": "D_point"
+   }
+  },
+  {
+   "who": "P",
+   "text": "IT WORKED!!",
+   "poses": {
+    "P": "P_happy",
+    "D": "D_neutral"
+   },
+   "fx": "win",
+   "hold": 0.7
+  },
+  {
+   "who": "D",
+   "text": "That gas is the onion's self-defense.",
+   "poses": {
+    "D": "D_talk"
+   }
+  },
+  {
+   "who": "P",
+   "text": "...the onion fought BACK?",
+   "poses": {
+    "P": "P_confused",
+    "D": "D_facepalm"
+   }
+  }
+ ]
+}
