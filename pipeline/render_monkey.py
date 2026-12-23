@@ -124,7 +124,7 @@ def bubble(img, d, text, cx, top_y, tail_x, shown, name=None):
 
 # ---------- animated scenes: rep (skin-peeled arm, muscle grows each strict rep) and swing (bad form) ----------
 LW, LH = 270, 480
-SH_X, SH_Y, UA, FA = 104, 238, 96, 84
+SH_X, SH_Y, UA, FA = 128, 236, 98, 88
 
 
 def _ease(u):
@@ -157,10 +157,10 @@ def rep_frame(tt, b):
     tw = int(40 + 11 * (g - 1))
     # monkey upper body: tank top torso, head with face, then the working arm
     TANK, TANKD = (250, 204, 40), (170, 130, 10)
-    d.rounded_rectangle((18, SH_Y - 18, SH_X + 6, LH + 20), radius=22, fill=FURD)
-    d.rounded_rectangle((22, SH_Y - 14, SH_X + 2, LH + 20), radius=20, fill=FUR)
-    d.rectangle((30, SH_Y + 6, SH_X - 8, LH), fill=TANKD); d.rectangle((33, SH_Y + 9, SH_X - 11, LH), fill=TANK)
-    hcx, hcy, hr = 62, SH_Y - 52, 34
+    d.rounded_rectangle((8, SH_Y - 20, SH_X + 8, LH + 30), radius=34, fill=FURD)
+    d.rounded_rectangle((12, SH_Y - 16, SH_X + 4, LH + 30), radius=32, fill=FUR)
+    d.rounded_rectangle((26, SH_Y + 4, SH_X - 14, LH + 10), radius=14, fill=TANKD); d.rounded_rectangle((29, SH_Y + 7, SH_X - 17, LH + 10), radius=12, fill=TANK)
+    hcx, hcy, hr = 70, SH_Y - 56, 40
     d.ellipse((hcx - hr - 10, hcy - 12, hcx - hr + 10, hcy + 8), fill=SKIN); d.ellipse((hcx + hr - 10, hcy - 12, hcx + hr + 10, hcy + 8), fill=SKIN)
     d.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), fill=FURD); d.ellipse((hcx - hr + 3, hcy - hr + 3, hcx + hr - 3, hcy + hr - 3), fill=FUR)
     d.ellipse((hcx - 22, hcy - 8, hcx + 26, hcy + 28), fill=(232, 190, 140))
@@ -168,7 +168,8 @@ def rep_frame(tt, b):
     for ex_ in (hcx - 10, hcx + 12):
         if strain: d.line((ex_ - 5, hcy - 4, ex_ + 5, hcy), fill=(30, 20, 20), width=3)
         else: d.ellipse((ex_ - 4, hcy - 8, ex_ + 4, hcy + 2), fill=(30, 20, 20))
-    d.line((hcx - 4, hcy + 16, hcx + 10, hcy + 16), fill=(90, 40, 30), width=3)
+    if strain: d.rectangle((hcx - 6, hcy + 12, hcx + 14, hcy + 20), fill=(90, 40, 30)); d.rectangle((hcx - 4, hcy + 13, hcx + 12, hcy + 15), fill='white')
+    else: d.arc((hcx - 6, hcy + 6, hcx + 16, hcy + 22), 20, 160, fill=(90, 40, 30), width=3)
     d.line((SH_X, SH_Y, ex, ey), fill=FURD, width=tw + 6); d.line((ex, ey, hx, hy), fill=FURD, width=36)
     d.line((SH_X, SH_Y, ex, ey), fill=FUR, width=tw); d.line((ex, ey, hx, hy), fill=FUR, width=30)
     for (px, py, r) in ((SH_X, SH_Y, tw // 2 + 3), (ex, ey, 18)):
@@ -250,7 +251,7 @@ def frame(tt):
         else:
             img = swing_frame(tt, b)
         d = ImageDraw.Draw(img)
-        coach = scene == 'diag' or b.get('who') == 'D'
+        coach = scene == 'diag' or (b.get('who') == 'D' and scene != 'rep')
         sm = None
         if coach:
             sp = SPR[b.get('poses', {}).get('D', EP.get('diag_pose', 'D_talk'))]
