@@ -124,7 +124,7 @@ def bubble(img, d, text, cx, top_y, tail_x, shown, name=None):
 
 # ---------- animated scenes: rep (skin-peeled arm, muscle grows each strict rep) and swing (bad form) ----------
 LW, LH = 270, 480
-SH_X, SH_Y, UA, FA = 112, 108, 86, 74
+SH_X, SH_Y, UA, FA = 104, 238, 96, 84
 
 
 def _ease(u):
@@ -154,23 +154,35 @@ def rep_frame(tt, b):
     FUR, FURD, SKIN, MUS, MUSD = (150, 92, 50), (92, 54, 28), (246, 186, 160), (214, 48, 58), (130, 20, 34)
     ex, ey = SH_X, SH_Y + UA
     hx, hy = ex + FA * math.sin(a), ey + FA * math.cos(a)
-    tw = int(30 + 9 * (g - 1))
-    # torso edge + upper arm + forearm (outline then fill)
-    d.rectangle((0, SH_Y - 30, SH_X - 20, LH), fill=FURD); d.rectangle((0, SH_Y - 26, SH_X - 24, LH), fill=FUR)
-    d.line((SH_X, SH_Y, ex, ey), fill=FURD, width=tw + 6); d.line((ex, ey, hx, hy), fill=FURD, width=30)
-    d.line((SH_X, SH_Y, ex, ey), fill=FUR, width=tw); d.line((ex, ey, hx, hy), fill=FUR, width=24)
-    for (px, py, r) in ((SH_X, SH_Y, tw // 2 + 3), (ex, ey, 15)):
+    tw = int(40 + 11 * (g - 1))
+    # monkey upper body: tank top torso, head with face, then the working arm
+    TANK, TANKD = (250, 204, 40), (170, 130, 10)
+    d.rounded_rectangle((18, SH_Y - 18, SH_X + 6, LH + 20), radius=22, fill=FURD)
+    d.rounded_rectangle((22, SH_Y - 14, SH_X + 2, LH + 20), radius=20, fill=FUR)
+    d.rectangle((30, SH_Y + 6, SH_X - 8, LH), fill=TANKD); d.rectangle((33, SH_Y + 9, SH_X - 11, LH), fill=TANK)
+    hcx, hcy, hr = 62, SH_Y - 52, 34
+    d.ellipse((hcx - hr - 10, hcy - 12, hcx - hr + 10, hcy + 8), fill=SKIN); d.ellipse((hcx + hr - 10, hcy - 12, hcx + hr + 10, hcy + 8), fill=SKIN)
+    d.ellipse((hcx - hr, hcy - hr, hcx + hr, hcy + hr), fill=FURD); d.ellipse((hcx - hr + 3, hcy - hr + 3, hcx + hr - 3, hcy + hr - 3), fill=FUR)
+    d.ellipse((hcx - 22, hcy - 8, hcx + 26, hcy + 28), fill=(232, 190, 140))
+    strain = c > 0.5
+    for ex_ in (hcx - 10, hcx + 12):
+        if strain: d.line((ex_ - 5, hcy - 4, ex_ + 5, hcy), fill=(30, 20, 20), width=3)
+        else: d.ellipse((ex_ - 4, hcy - 8, ex_ + 4, hcy + 2), fill=(30, 20, 20))
+    d.line((hcx - 4, hcy + 16, hcx + 10, hcy + 16), fill=(90, 40, 30), width=3)
+    d.line((SH_X, SH_Y, ex, ey), fill=FURD, width=tw + 6); d.line((ex, ey, hx, hy), fill=FURD, width=36)
+    d.line((SH_X, SH_Y, ex, ey), fill=FUR, width=tw); d.line((ex, ey, hx, hy), fill=FUR, width=30)
+    for (px, py, r) in ((SH_X, SH_Y, tw // 2 + 3), (ex, ey, 18)):
         d.ellipse((px - r, py - r, px + r, py + r), fill=FURD); d.ellipse((px - r + 3, py - r + 3, px + r - 3, py + r - 3), fill=FUR)
     # dumbbell in hand (bar perpendicular to forearm)
     pxv, pyv = math.cos(a), -math.sin(a)
-    d.line((hx - 22 * pxv, hy - 22 * pyv, hx + 22 * pxv, hy + 22 * pyv), fill=(170, 170, 180), width=5)
+    d.line((hx - 26 * pxv, hy - 26 * pyv, hx + 26 * pxv, hy + 26 * pyv), fill=(170, 170, 180), width=6)
     for k in (-1, 1):
-        cx_, cy_ = hx + k * 22 * pxv, hy + k * 22 * pyv
-        d.ellipse((cx_ - 10, cy_ - 10, cx_ + 10, cy_ + 10), fill=(40, 40, 48)); d.ellipse((cx_ - 6, cy_ - 6, cx_ + 6, cy_ + 6), fill=(70, 70, 80))
-    d.ellipse((hx - 9, hy - 9, hx + 9, hy + 9), fill=(222, 176, 120))
+        cx_, cy_ = hx + k * 26 * pxv, hy + k * 26 * pyv
+        d.ellipse((cx_ - 12, cy_ - 12, cx_ + 12, cy_ + 12), fill=(40, 40, 48)); d.ellipse((cx_ - 7, cy_ - 7, cx_ + 7, cy_ + 7), fill=(70, 70, 80))
+    d.ellipse((hx - 11, hy - 11, hx + 11, hy + 11), fill=(222, 176, 120))
     # skin-peeled window on the front of the upper arm, biceps inside
-    mx, my = SH_X + 6 + 3 * (g - 1), SH_Y + UA * 0.5 - 6 * c
-    bw, bh = (11 + 4 * c) * g, (30 - 5 * c) * (0.9 + 0.1 * g)
+    mx, my = SH_X + 8 + 4 * (g - 1), SH_Y + UA * 0.5 - 8 * c
+    bw, bh = (15 + 6 * c) * g, (38 - 6 * c) * (0.9 + 0.1 * g)
     d.ellipse((mx - bw - 5, my - bh - 5, mx + bw + 5, my + bh + 5), fill=SKIN)
     for k in range(9):  # jagged peeled edge
         ang = k / 9 * 2 * math.pi; rx, ry = mx + (bw + 6) * math.cos(ang), my + (bh + 6) * math.sin(ang)
@@ -185,7 +197,7 @@ def rep_frame(tt, b):
     d.rectangle((mx - bw * 0.35, my - bh * 0.55, mx - bw * 0.1, my - bh * 0.2), fill=(250, 120, 120))
     if b.get('flex'):
         for k in range(6):
-            ang = tt * 3 + k; rx, ry = mx + 55 * math.cos(ang), my - 10 + 55 * math.sin(ang)
+            ang = tt * 3 + k; rx, ry = mx + 70 * math.cos(ang), my - 10 + 70 * math.sin(ang)
             d.rectangle((rx - 2, ry - 6, rx + 2, ry + 6), fill=(255, 220, 80)); d.rectangle((rx - 6, ry - 2, rx + 6, ry + 2), fill=(255, 220, 80))
     img = im.resize((W, H), Image.NEAREST).convert('RGBA')
     dd = ImageDraw.Draw(img)
@@ -218,7 +230,7 @@ def swing_frame(tt, b):
             q = k / 8 * 2 * math.pi
             d.line((cx_ + 20 * math.cos(q), cy_ + 20 * math.sin(q), cx_ + 60 * math.cos(q), cy_ + 60 * math.sin(q)), fill=(235, 40, 40), width=10)
     if tt - b['t0'] > 0.4 or b.get('who') == 'D':
-        d.text((W // 2, 520), 'X  SWINGING', font=fE, fill=(240, 60, 60), anchor='mm', stroke_width=10, stroke_fill='black')
+        d.text((W // 2, 650), 'X  SWINGING', font=fE, fill=(240, 60, 60), anchor='mm', stroke_width=10, stroke_fill='black')
     return img
 
 
@@ -247,7 +259,9 @@ def frame(tt):
             img.alpha_composite(sm, (W - sm.width - 30, H - sm.height - 120 + bob))
         if b.get('text'):
             shown = int((tt - b['t0']) * CPS)
-            if sm is not None:
+            if scene == 'rep':
+                bubble(img, d, b['text'], W // 2, 600, W // 2, shown, name=EP.get('diag_name', 'DR. MONKEY') if b.get('who') == 'D' else EP.get('p_name'))
+            elif sm is not None:
                 bubble(img, d, b['text'], W // 2, H - sm.height - 170, W - sm.width // 2 - 30, shown, name=EP.get('diag_name', 'DR. MONKEY'))
             else:
                 bubble(img, d, b['text'], W // 2, H - 230, W // 3, shown, name=EP.get('p_name'))
