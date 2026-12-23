@@ -45,6 +45,8 @@ CUSTOM.update({'xagerelated': 'EY JH R IH L EY T IH D', 'xcalcification': 'K AE 
   'xmachinelike': 'M AH SH IY N L AY K', 'xseptum': 'S EH P T AH M', 'xvalvotomy': 'V AE L V AA T AH M IY', 'xafterload': 'AE F T ER L OW D', 'xseventyfive': 'S EH V AH N T IY F AY V'})
 CUSTOM.update({'xfaints': 'F EY N T S', 'xazithromycin': 'AH Z IH TH R OW M AY S IH N', 'xepiglottitis': 'EH P IH G L AA T AY T IH S', 'xdexamethasone': 'D EH K S AH M EH TH AH S OW N', 'xalbuterol': 'AE L B Y UW T ER AA L', 'xanaphylaxis': 'AE N AH F AH L AE K S IH S', 'xcopd': 'S IY OW P IY D IY', 'xpertussis': 'P ER T AH S IH S', 'xstridor': 'S T R AY D ER', 'xvelcro': 'V EH L K R OW'})
 NUM.update({'A,': ['a'], 'B,': ['b'], 'C,': ['c'], 'D.': ['d']})
+CUSTOM.update({'xmelittin': 'M EH L IH T IH N', 'xureter': 'Y UH R IY T ER', 'xoxalate': 'AA K S AH L EY T', 'xhoneybee': 'HH AH N IY B IY', 'xepinephrine': 'EH P AH N EH F R IH N', 'xhistamine': 'HH IH S T AH M IY N', 'xoverreacts': 'OW V ER R IY AE K T S', 'xplatelets': 'P L EY T L AH T S'})
+CUSTOM.update({'xbruit': 'B R UW IY', 'xlub': 'L AH B', "xnewborn's": 'N UW B AO R N Z', 'xstrangulated': 'S T R AE NG G Y AH L EY T IH D', 'xwhooshing': 'W UH SH IH NG'})
 # display word -> list of spoken tokens
 disp = []
 for sid, txt in SECTIONS:

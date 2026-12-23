@@ -11,7 +11,9 @@ D = json.load(open(f'timing_ep{N}_voice.json'))
 SND.CL = K.CL; ENV = json.load(open('env_quiz.json')); SND.ENV = dict(ENV, hook=ENV[E['clip']])
 CRED = {'pert': 'Dougjenkinson · CC BY-SA 4.0', 'stridor': 'James Heilman, MD · CC BY-SA 3.0', 'crackles': 'James Heilman, MD · CC BY-SA 3.0',
         'wheeze': 'James Heilman, MD; Natural Phi · CC BY-SA 3.0', 'afib': 'James Heilman, MD · CC BY-SA 3.0',
-        'as': 'Kudriavtsev, Polyshchuk, Roy · CC BY 2.0', 'still': 'Kudriavtsev, Polyshchuk, Roy · CC BY 2.0'}
+        'as': 'Kudriavtsev, Polyshchuk, Roy · CC BY 2.0', 'still': 'Kudriavtsev, Polyshchuk, Roy · CC BY 2.0',
+        'infant': 'Huckelberry A. Finne · public domain', 'sbo': 'James Heilman, MD · CC BY-SA 3.0', 'brady': 'Athletearrhythmia · CC0',
+        'normal': 'James Heilman, MD · CC0', 'bruit': 'James Heilman, MD · CC BY-SA 3.0', 'tachy': 'ezwa · public domain', 'mvp': 'EmilyHopeS · CC BY-SA 4.0'}
 GREEN = K.GREEN; LET = 'ABCD'; COLS = ['#2E6FB7', '#D9822B', '#6A4FB3', '#C8322B']
 PZ = D['pause']; T_REV = S0('03'); T_END4 = S0('04')
 K.keys({'a,': K.R.CAP_YEL, 'b,': K.R.CAP_YEL, 'c,': K.R.CAP_YEL, 'd.': K.R.CAP_YEL, 'hint:': K.R.CAP_YEL, 'comment': K.R.CAP_YEL})
@@ -20,7 +22,7 @@ for w in E['answer'].lower().split(): K.keys({w: '#8FE3A8', w + '.': '#8FE3A8', 
 def header(c, t):
     rrect(c, 300, 250, 780, 330, 40, NAVY)
     text(c, f'NAME THAT SOUND #{E["n"]}', 540, 306, 48, hexc(WHITE), 'anton', 'center')
-    sub = 'HARMLESS OR DANGEROUS?' if N == 59 else 'CAN YOU NAME IT IN 3 SECONDS?'
+    sub = E.get('sub') or ('HARMLESS OR DANGEROUS?' if N == 59 else 'CAN YOU NAME IT IN 3 SECONDS?')
     text(c, sub, 540, 410, 66, hexc(RED), 'anton', 'center')
 
 def trace_panel(c, t):
@@ -81,7 +83,7 @@ def lower(c, t):
             tj = T_REV + 0.9 + j * 1.4; k = eout(prog(t, tj, tj + 0.3))
             if k > 0: c.saveLayerAlpha(None, int(255 * k)); text(c, '• ' + p, 540, y - 8 + j * 44, 34, hexc(INK), 'nbl', 'center'); c.restore()
     if t >= T_END4:
-        nxt = f'#{E["n"] + 1}' if N < 59 else 'MORE'
+        nxt = 'MORE' if (N == 59 or E.get('last')) else f'#{E["n"] + 1}'
         K.big_stamp(c, t, T_END4, f'FOLLOW FOR {nxt}', y=y + 60, size=70)
 
 def page(c, t):

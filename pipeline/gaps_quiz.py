@@ -3,7 +3,7 @@ Usage: python3 gaps_quiz.py N   (reads timing_epN_raw.json + vo_tight_epN.wav, w
 import sys, json, wave, numpy as np
 import quiz_eps as Q
 N = int(sys.argv[1]); E = Q.EPS[N]
-CLIPD = {'pert': 3.8}.get(E['clip'], 3.5)
+CLIPD = {'pert': 3.8, 'brady': 4.5}.get(E['clip'], 3.5)
 HOOK, REPLAY, PAUSE = CLIPD + 0.35, CLIPD + 0.45, 2.2
 D = json.load(open(f'timing_ep{N}_raw.json'))
 with wave.open(f'vo_tight_ep{N}.wav') as r: SR = r.getframerate(); x = np.frombuffer(r.readframes(r.getnframes()), np.int16)
