@@ -28,9 +28,9 @@
   "M": 2.05
  },
  "hook": [
-  "STOP DOING",
+  "YOU'RE DOING",
   "CURLS",
-  "LIKE THIS!"
+  "WRONG!"
  ],
  "hook_secs": 2.6,
  "start_on": {
@@ -44,6 +44,7 @@
  "end_card": 1.6,
  "beats": [
   {
+   "scene": "swing",
    "who": "P",
    "text": "LIGHT WEIGHT BABY!!",
    "poses": {
@@ -51,23 +52,25 @@
    },
    "fx": "clang",
    "flash": true,
-   "hold": 0.6
+   "dur": 2.0
   },
   {
+   "scene": "swing",
    "who": "D",
-   "text": "*TWEEEET!*",
-   "enter": [
-    "D"
-   ],
+   "text": "*TWEEEET!* STOP!",
    "poses": {
+    "P": "M_swing",
     "D": "G_whistle"
    },
    "fx": "whistle",
-   "hold": 0.5
+   "dur": 1.4
   },
   {
    "who": "D",
-   "text": "Stop. You're swinging, not curling.",
+   "text": "You're swinging, not curling.",
+   "enter": [
+    "D"
+   ],
    "poses": {
     "D": "G_point",
     "P": "M_confused"
@@ -75,7 +78,7 @@
   },
   {
    "who": "P",
-   "text": "...but I'm lifting HEAVIER!",
+   "text": "...but it's HEAVIER!",
    "poses": {
     "P": "M_confused",
     "D": "G_crossed"
@@ -93,55 +96,62 @@
   {
    "scene": "diag",
    "who": "D",
-   "text": "Swinging lifts the weight with your back, not your biceps.",
+   "text": "Swinging lifts it with your back, not your biceps.",
    "flash": true
   },
   {
-   "scene": "diag",
+   "scene": "rep",
+   "rep": 1,
    "who": "D",
-   "text": "Pin your elbows. Lift, then lower slowly for 2-3 seconds."
+   "text": "Pin your elbow. Curl it up...",
+   "flash": true,
+   "dur": 2.5
   },
   {
-   "scene": "diag",
+   "scene": "rep",
+   "rep": 2,
    "who": "D",
-   "text": "Lighter weight + strict form = more biceps work."
+   "text": "...then lower it SLOWLY.",
+   "dur": 2.5
+  },
+  {
+   "scene": "rep",
+   "rep": 3,
+   "who": "D",
+   "text": "Every strict rep works the biceps.",
+   "dur": 2.5
+  },
+  {
+   "scene": "rep",
+   "rep": 4,
+   "flex": true,
+   "who": "P",
+   "text": "WHOA, IT'S GROWING!!",
+   "dur": 2.0
+  },
+  {
+   "who": "D",
+   "text": "That's how you build real gains.",
+   "poses": {
+    "D": "G_point",
+    "P": "M_good"
+   },
+   "fx": "win",
+   "flash": true
   },
   {
    "who": "P",
-   "text": "Like this?",
+   "text": "...no more ego lifting.",
    "poses": {
     "P": "M_good",
     "D": "G_crossed"
-   },
-   "flash": true
-  },
-  {
-   "who": "D",
-   "text": "THAT'S a curl.",
-   "poses": {
-    "D": "G_point"
-   },
-   "fx": "win",
-   "hold": 0.7
-  },
-  {
-   "who": "P",
-   "text": "...why does it burn SO much more?",
-   "poses": {
-    "P": "M_confused",
-    "D": "G_crossed"
-   }
-  },
-  {
-   "who": "D",
-   "text": "Because now your biceps are doing the work.",
-   "poses": {
-    "D": "G_point"
    }
   }
  ],
  "home": {
   "P": 235,
   "D": 735
- }
+ },
+ "p_name": "LITTLE MONKEY",
+ "swing_scale": 1.25
 }

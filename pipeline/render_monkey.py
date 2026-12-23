@@ -122,27 +122,135 @@ def bubble(img, d, text, cx, top_y, tail_x, shown, name=None):
         d.text((x0 + 22, y0 - 48), name, font=fN, fill='white', stroke_width=5, stroke_fill='black')
 
 
+# ---------- animated scenes: rep (skin-peeled arm, muscle grows each strict rep) and swing (bad form) ----------
+LW, LH = 270, 480
+SH_X, SH_Y, UA, FA = 112, 108, 86, 74
+
+
+def _ease(u):
+    u = min(1, max(0, u)); return u * u * (3 - 2 * u)
+
+
+def rep_state(tt, b):
+    """angle (0 = arm down, AMAX = curled), contraction 0..1, growth g"""
+    AMAX = 2.35
+    n = b.get('rep', 1); u = tt - b['t0']
+    g0 = 1 + 0.38 * (n - 2) if n > 1 else 1.0
+    g1 = 1 + 0.38 * (n - 1)
+    if b.get('flex'):
+        return AMAX, 1.0, 1 + 0.38 * (n - 1) + 0.05 * math.sin(u * 6)
+    up, top = 0.75, 0.2
+    if u < up: c = _ease(u / up); g = g0 + (g1 - g0) * c
+    elif u < up + top: c = 1; g = g1
+    else: c = 1 - min(1, (u - up - top) / max(0.3, b['dur'] - up - top - 0.15)); g = g1
+    return AMAX * c, c, g
+
+
+def rep_frame(tt, b):
+    a, c, g = rep_state(tt, b)
+    im = Image.new('RGB', (LW, LH), (16, 20, 44))
+    d = ImageDraw.Draw(im)
+    for y in range(0, LH, 12): d.line((0, y, LW, y), fill=(22, 28, 58))
+    FUR, FURD, SKIN, MUS, MUSD = (150, 92, 50), (92, 54, 28), (246, 186, 160), (214, 48, 58), (130, 20, 34)
+    ex, ey = SH_X, SH_Y + UA
+    hx, hy = ex + FA * math.sin(a), ey + FA * math.cos(a)
+    tw = int(30 + 9 * (g - 1))
+    # torso edge + upper arm + forearm (outline then fill)
+    d.rectangle((0, SH_Y - 30, SH_X - 20, LH), fill=FURD); d.rectangle((0, SH_Y - 26, SH_X - 24, LH), fill=FUR)
+    d.line((SH_X, SH_Y, ex, ey), fill=FURD, width=tw + 6); d.line((ex, ey, hx, hy), fill=FURD, width=30)
+    d.line((SH_X, SH_Y, ex, ey), fill=FUR, width=tw); d.line((ex, ey, hx, hy), fill=FUR, width=24)
+    for (px, py, r) in ((SH_X, SH_Y, tw // 2 + 3), (ex, ey, 15)):
+        d.ellipse((px - r, py - r, px + r, py + r), fill=FURD); d.ellipse((px - r + 3, py - r + 3, px + r - 3, py + r - 3), fill=FUR)
+    # dumbbell in hand (bar perpendicular to forearm)
+    pxv, pyv = math.cos(a), -math.sin(a)
+    d.line((hx - 22 * pxv, hy - 22 * pyv, hx + 22 * pxv, hy + 22 * pyv), fill=(170, 170, 180), width=5)
+    for k in (-1, 1):
+        cx_, cy_ = hx + k * 22 * pxv, hy + k * 22 * pyv
+        d.ellipse((cx_ - 10, cy_ - 10, cx_ + 10, cy_ + 10), fill=(40, 40, 48)); d.ellipse((cx_ - 6, cy_ - 6, cx_ + 6, cy_ + 6), fill=(70, 70, 80))
+    d.ellipse((hx - 9, hy - 9, hx + 9, hy + 9), fill=(222, 176, 120))
+    # skin-peeled window on the front of the upper arm, biceps inside
+    mx, my = SH_X + 6 + 3 * (g - 1), SH_Y + UA * 0.5 - 6 * c
+    bw, bh = (11 + 4 * c) * g, (30 - 5 * c) * (0.9 + 0.1 * g)
+    d.ellipse((mx - bw - 5, my - bh - 5, mx + bw + 5, my + bh + 5), fill=SKIN)
+    for k in range(9):  # jagged peeled edge
+        ang = k / 9 * 2 * math.pi; rx, ry = mx + (bw + 6) * math.cos(ang), my + (bh + 6) * math.sin(ang)
+        d.rectangle((rx - 2, ry - 2, rx + 2, ry + 2), fill=SKIN)
+    if c > 0.4:
+        gl = Image.new('RGBA', (LW, LH), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl)
+        e = 6 + 4 * c; gd.ellipse((mx - bw - e, my - bh - e, mx + bw + e, my + bh + e), fill=(255, 150, 40, int(110 * c)))
+        im = Image.alpha_composite(im.convert('RGBA'), gl).convert('RGB'); d = ImageDraw.Draw(im)
+    d.ellipse((mx - bw, my - bh, mx + bw, my + bh), fill=MUSD); d.ellipse((mx - bw + 2, my - bh + 2, mx + bw - 2, my + bh - 2), fill=MUS)
+    for k in (-0.5, 0, 0.5):
+        d.line((mx + k * bw, my - bh * 0.8, mx + k * bw * 1.2, my + bh * 0.8), fill=MUSD, width=1)
+    d.rectangle((mx - bw * 0.35, my - bh * 0.55, mx - bw * 0.1, my - bh * 0.2), fill=(250, 120, 120))
+    if b.get('flex'):
+        for k in range(6):
+            ang = tt * 3 + k; rx, ry = mx + 55 * math.cos(ang), my - 10 + 55 * math.sin(ang)
+            d.rectangle((rx - 2, ry - 6, rx + 2, ry + 6), fill=(255, 220, 80)); d.rectangle((rx - 6, ry - 2, rx + 6, ry + 2), fill=(255, 220, 80))
+    img = im.resize((W, H), Image.NEAREST).convert('RGBA')
+    dd = ImageDraw.Draw(img)
+    n = b.get('rep', 1)
+    label = 'GAINS!' if b.get('flex') else f'REP {n}'
+    dd.text((W // 2, 215), label, font=fT, fill=(255, 214, 64), anchor='mm', stroke_width=12, stroke_fill='black')
+    u = tt - b['t0']
+    if not b.get('flex') and u > 0.95 and c > 0.02:
+        cnt = min(3, 1 + int((u - 0.95) / 0.45))
+        dd.text((W // 2, 335), 'LOWER SLOWLY... ' + str(cnt), font=fS, fill='white', anchor='mm', stroke_width=6, stroke_fill='black')
+    if b.get('flex'):
+        dd.text((W // 2, 330), '(growth exaggerated for fun)', font=fN, fill='white', anchor='mm', stroke_width=5, stroke_fill='black')
+    return img
+
+
+def swing_frame(tt, b):
+    img = BG.copy()
+    sp = SPR[b.get('poses', {}).get('P', EP['start_pose']['P'])]
+    sc = EP.get('swing_scale', 1.2)
+    sp = sp.resize((int(sp.width * sc), int(sp.height * sc)), Image.NEAREST)
+    ang = 13 * math.sin(2 * math.pi * (tt - b['t0']) / 0.8)
+    big = Image.new('RGBA', (sp.width * 2, sp.height * 2), (0, 0, 0, 0)); big.alpha_composite(sp, (sp.width // 2, sp.height - 0))
+    rot = big.rotate(ang, resample=Image.NEAREST, center=(sp.width, sp.height * 2 - 10))
+    x0 = W // 2 - rot.width // 2; y0 = FLOOR + 40 - rot.height
+    img.alpha_composite(rot, (x0, y0))
+    d = ImageDraw.Draw(img)
+    if (tt * 3) % 1 < 0.6:  # flashing pain burst at the lower back
+        cx_, cy_ = W // 2 - int(sp.width * 0.28), FLOOR - int(sp.height * 0.42)
+        for k in range(8):
+            q = k / 8 * 2 * math.pi
+            d.line((cx_ + 20 * math.cos(q), cy_ + 20 * math.sin(q), cx_ + 60 * math.cos(q), cy_ + 60 * math.sin(q)), fill=(235, 40, 40), width=10)
+    if tt - b['t0'] > 0.4 or b.get('who') == 'D':
+        d.text((W // 2, 520), 'X  SWINGING', font=fE, fill=(240, 60, 60), anchor='mm', stroke_width=10, stroke_fill='black')
+    return img
+
+
 def frame(tt):
     b = beat_at(tt)
     scene = b.get('scene', 'room')
-    if scene == 'diag':
-        u = (tt - b['t0'])
-        # find first diag beat start for continuous zoom
-        s0 = min(x['t0'] for x in beats if x.get('scene') == 'diag')
-        s1 = max(x['t0'] + x['dur'] for x in beats if x.get('scene') == 'diag')
-        z = (tt - s0) / max(0.1, s1 - s0)
-        cw, ch = int(DGb.width / (1 + 0.1 * z)), int(DGb.height / (1 + 0.1 * z))
-        cw, ch = min(cw, DGb.width), min(ch, DGb.height)
-        img = DGb.crop(((DGb.width - cw) // 2, (DGb.height - ch) // 2 - int(40 * z), (DGb.width - cw) // 2 + cw, (DGb.height - ch) // 2 + ch - int(40 * z))).resize((W, H), Image.BILINEAR).convert('RGBA')
+    if scene in ('diag', 'rep', 'swing'):
+        if scene == 'diag':
+            s0 = min(x['t0'] for x in beats if x.get('scene') == 'diag')
+            s1 = max(x['t0'] + x['dur'] for x in beats if x.get('scene') == 'diag')
+            z = (tt - s0) / max(0.1, s1 - s0)
+            cw, ch = int(DGb.width / (1 + 0.1 * z)), int(DGb.height / (1 + 0.1 * z))
+            cw, ch = min(cw, DGb.width), min(ch, DGb.height)
+            img = DGb.crop(((DGb.width - cw) // 2, (DGb.height - ch) // 2 - int(40 * z), (DGb.width - cw) // 2 + cw, (DGb.height - ch) // 2 + ch - int(40 * z))).resize((W, H), Image.BILINEAR).convert('RGBA')
+        elif scene == 'rep':
+            img = rep_frame(tt, b)
+        else:
+            img = swing_frame(tt, b)
         d = ImageDraw.Draw(img)
-        # little doctor in the corner
-        sp = SPR[b.get('poses', {}).get('D', EP.get('diag_pose', 'D_talk'))]
-        sm = sp.resize((int(sp.width * 0.62), int(sp.height * 0.62)), Image.NEAREST)
-        bob = int(5 * math.sin(tt * 9))
-        img.alpha_composite(sm, (W - sm.width - 30, H - sm.height - 120 + bob))
+        coach = scene == 'diag' or b.get('who') == 'D'
+        sm = None
+        if coach:
+            sp = SPR[b.get('poses', {}).get('D', EP.get('diag_pose', 'D_talk'))]
+            sm = sp.resize((int(sp.width * 0.62), int(sp.height * 0.62)), Image.NEAREST)
+            bob = int(5 * math.sin(tt * 9))
+            img.alpha_composite(sm, (W - sm.width - 30, H - sm.height - 120 + bob))
         if b.get('text'):
             shown = int((tt - b['t0']) * CPS)
-            bubble(img, d, b['text'], W // 2, H - sm.height - 170, W - sm.width // 2 - 30, shown, name=EP.get('diag_name', 'DR. MONKEY'))
+            if sm is not None:
+                bubble(img, d, b['text'], W // 2, H - sm.height - 170, W - sm.width // 2 - 30, shown, name=EP.get('diag_name', 'DR. MONKEY'))
+            else:
+                bubble(img, d, b['text'], W // 2, H - 230, W // 3, shown, name=EP.get('p_name'))
     else:
         img = BG.copy()
         d = ImageDraw.Draw(img)
@@ -223,6 +331,11 @@ for b in beats:
             if i % 2 == 0 and ch.isalnum():
                 f = rng.choice(PITCH[who]) * rng.uniform(0.97, 1.03)
                 put(sq(f, 0.05, 0.10, decay=40, duty=0.25), b['t0'] + i / CPS)
+    if b.get('scene') == 'rep' and not b.get('flex'):
+        tt0 = np.arange(int(0.7 * SR)) / SR
+        put((np.sign(np.sin(2 * np.pi * np.cumsum(np.linspace(220, 520, len(tt0))) / SR)) * np.exp(-tt0 * 3) * 0.06).astype(np.float32), b['t0'])
+    if b.get('flex'):
+        for k, f in enumerate((523, 659, 784, 1047, 1319)): put(sq(f, 0.12, 0.11, decay=9), b['t0'] + k * 0.06)
     fx = b.get('fx')
     if fx == 'freeze':
         tt = np.arange(int(0.6 * SR)) / SR
